@@ -1,0 +1,140 @@
+.waitlistSection {
+  width: 100%;
+  padding: 18px 0 92px;
+}
+
+.container {
+  width: min(1120px, 100% - 48px);
+  margin: 0 auto;
+}
+
+.waitlistBox {
+  max-width: 580px;
+  margin: 0 auto;
+  padding: 28px 24px;
+  border-radius: 18px;
+  border: 1px solid var(--color-border);
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--color-primary) 16%, transparent),
+      transparent 34%
+    ),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--color-surface) 90%, transparent),
+      color-mix(in srgb, var(--color-bg) 96%, transparent)
+    );
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.28);
+  text-align: center;
+}
+
+.sectionLabel {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--color-primary-light) 45%, var(--color-border));
+  background: color-mix(in srgb, var(--color-primary) 22%, transparent);
+  color: var(--color-primary-light);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.waitlistTitle {
+  margin-top: 14px;
+  color: var(--color-text);
+  font-size: clamp(1.45rem, 2.8vw, 2rem);
+  letter-spacing: -0.02em;
+}
+
+.waitlistDesc {
+  margin-top: 10px;
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.waitlistForm {
+  margin-top: 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.waitlistInput {
+  flex: 1;
+  min-width: 0;
+  height: 46px;
+  border-radius: 11px;
+  border: 1px solid color-mix(in srgb, var(--color-border) 85%, transparent);
+  background: color-mix(in srgb, var(--color-bg) 78%, black);
+  color: var(--color-text);
+  padding: 0 13px;
+  font-size: 0.94rem;
+  outline: none;
+}
+
+.waitlistInput::placeholder {
+  color: var(--color-text-muted);
+}
+
+.waitlistInput:focus {
+  border-color: color-mix(in srgb, var(--color-primary-light) 40%, var(--color-border));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 20%, transparent);
+}
+
+.waitlistBtn {
+  width: 172px;
+  height: 46px;
+  border: 1px solid color-mix(in srgb, var(--color-primary-light) 44%, var(--color-border));
+  border-radius: 11px;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--color-primary-light) 63%, transparent),
+    color-mix(in srgb, var(--color-primary) 74%, transparent)
+  );
+  color: var(--color-text);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.18s ease, filter 0.2s ease, box-shadow 0.2s ease;
+}
+
+.waitlistBtn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+  box-shadow: 0 10px 22px color-mix(in srgb, var(--color-primary) 30%, transparent);
+}
+
+.waitlistNote {
+  margin-top: 10px;
+  color: var(--color-text-muted);
+  font-size: 0.82rem;
+}
+
+@media (max-width: 768px) {
+  .waitlistSection {
+    padding: 14px 0 62px;
+  }
+
+  .container {
+    width: min(1120px, 100% - 28px);
+  }
+
+  .waitlistBox {
+    padding: 24px 16px;
+    border-radius: 14px;
+  }
+
+  .waitlistForm {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .waitlistBtn {
+    width: 100%;
+  }
+}
