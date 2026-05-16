@@ -3,39 +3,41 @@
   position: sticky;
   top: 0;
   z-index: 50;
-  background: color-mix(in srgb, var(--color-bg) 88%, transparent);
-  border-bottom: 1px solid
-    color-mix(in srgb, var(--color-border) 70%, transparent);
-  backdrop-filter: blur(10px);
+  background: color-mix(in srgb, var(--color-bg) 72%, transparent);
+  backdrop-filter: blur(16px) saturate(1.2);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
+  padding-top: env(safe-area-inset-top);
 }
 
 .container {
-  width: min(1120px, 100% - 48px);
+  width: min(1120px, calc(100% - 2 * var(--page-gutter)));
   margin: 0 auto;
-  min-height: 76px;
+  min-height: var(--header-height);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
+  gap: 20px;
 }
 
 .logo {
-  font-size: 1.4rem;
-  font-weight: 800;
+  font-size: 1.25rem;
+  font-weight: 700;
   letter-spacing: -0.03em;
   color: var(--color-text);
-  transition: opacity 0.2s ease;
+  transition: opacity 0.25s ease;
 }
 
-.logo:hover {
-  opacity: 0.9;
+.logo:active {
+  opacity: 0.7;
 }
 
 .logoPrimary {
   color: var(--color-primary-light);
 }
 
-.headerNav {
+/* ——— Desktop ——— */
+
+.desktopNav {
   display: flex;
   align-items: center;
 }
@@ -44,83 +46,220 @@
   list-style: none;
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 28px;
 }
 
-.navListItem {
+.navLink {
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  transition: color 0.25s ease;
+}
+
+.navLink:hover {
+  color: var(--color-text);
+}
+
+.navCta {
+  color: var(--color-text);
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding-bottom: 2px;
+  border-bottom: 1px solid color-mix(in srgb, var(--color-primary-light) 55%, transparent);
+  transition:
+    color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.navCta:hover {
+  color: var(--color-primary-light);
+  border-color: var(--color-primary-light);
+}
+
+/* ——— Mobile toggle ——— */
+
+.menuBtn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  z-index: 52;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.menuIcon,
+.menuIcon::before,
+.menuIcon::after {
+  display: block;
+  width: 22px;
+  height: 1.5px;
+  border-radius: 2px;
+  background: var(--color-text);
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.25s ease,
+    top 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.menuIcon {
+  position: relative;
+}
+
+.menuIcon::before,
+.menuIcon::after {
+  content: "";
+  position: absolute;
+  left: 0;
+}
+
+.menuIcon::before {
+  top: -7px;
+}
+
+.menuIcon::after {
+  top: 7px;
+}
+
+.menuBtnOpen .menuIcon {
+  background: transparent;
+}
+
+.menuBtnOpen .menuIcon::before {
+  top: 0;
+  transform: rotate(45deg);
+}
+
+.menuBtnOpen .menuIcon::after {
+  top: 0;
+  transform: rotate(-45deg);
+}
+
+/* ——— Mobile overlay ——— */
+
+.mobileMenu {
+  position: fixed;
+  inset: 0;
+  z-index: 51;
   display: flex;
   align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  visibility: hidden;
 }
 
-.navListItemLink {
-  padding: 10px 12px;
-  border-radius: 10px;
-  color: var(--color-text-muted);
-  font-size: 0.95rem;
+.mobileMenuOpen {
+  pointer-events: auto;
+  visibility: visible;
+}
+
+.mobileBackdrop {
+  position: absolute;
+  inset: 0;
+  border: none;
+  background: color-mix(in srgb, var(--color-bg) 92%, black);
+  opacity: 0;
+  cursor: pointer;
+  transition: opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mobileMenuOpen .mobileBackdrop {
+  opacity: 1;
+}
+
+.mobileNav {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding: calc(var(--header-height) + 24px) var(--page-gutter)
+    calc(32px + env(safe-area-inset-bottom));
+  text-align: center;
+}
+
+.mobileList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+
+.mobileItem {
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--i) * 55ms + 80ms);
+}
+
+.mobileMenuOpen .mobileItem {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.mobileLink,
+.mobileCta {
+  display: inline-block;
+  padding: 14px 8px;
+  font-size: clamp(1.5rem, 5.5vw, 1.85rem);
   font-weight: 500;
-  line-height: 1;
-  transition:
-    color 0.2s ease,
-    background-color 0.2s ease;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  transition: color 0.25s ease, opacity 0.25s ease;
 }
 
-.navListItemLink:hover {
-  color: var(--color-text);
-  background: color-mix(in srgb, var(--color-surface) 72%, transparent);
+.mobileLink {
+  color: color-mix(in srgb, var(--color-text) 72%, var(--color-text-muted));
 }
 
-.navListItemCta {
-  padding: 10px 16px;
-  border: 1px solid
-    color-mix(in srgb, var(--color-primary-light) 45%, var(--color-border));
-  border-radius: 999px;
-  background: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--color-primary-light) 65%, transparent),
-    color-mix(in srgb, var(--color-primary) 70%, transparent)
-  );
+.mobileLink:active {
   color: var(--color-text);
-  font-size: 0.92rem;
+}
+
+.mobileCta {
+  margin-top: 8px;
+  color: var(--color-primary-light);
   font-weight: 600;
-  line-height: 1;
-  box-shadow: 0 6px 18px
-    color-mix(in srgb, var(--color-primary) 30%, transparent);
-  transition:
-    transform 0.18s ease,
-    box-shadow 0.2s ease,
-    filter 0.2s ease;
 }
 
-.navListItemCta:hover {
-  transform: translateY(-1px);
-  filter: brightness(1.06);
-  box-shadow: 0 10px 20px
-    color-mix(in srgb, var(--color-primary) 35%, transparent);
+.mobileCta:active {
+  opacity: 0.75;
 }
 
 @media (max-width: 768px) {
-  .container {
-    width: min(1120px, 100% - 28px);
-    min-height: 68px;
+  .header {
+    border-bottom: 1px solid
+      color-mix(in srgb, var(--color-border) 45%, transparent);
   }
 
-  .logo {
-    font-size: 1.25rem;
+  .desktopNav {
+    display: none;
   }
 
-  .navList {
-    gap: 8px;
+  .menuBtn {
+    display: inline-flex;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobileBackdrop,
+  .mobileItem,
+  .menuIcon,
+  .menuIcon::before,
+  .menuIcon::after,
+  .navLink,
+  .navCta {
+    transition: none;
   }
 
-  .navListItemLink {
-    text-decoration: none;
-    font-size: 0.88rem;
-    padding: 8px 10px;
-  }
-
-  .navListItemCta {
-    text-decoration: none;
-    font-size: 0.84rem;
-    padding: 8px 12px;
+  .mobileMenuOpen .mobileItem {
+    opacity: 1;
+    transform: none;
   }
 }

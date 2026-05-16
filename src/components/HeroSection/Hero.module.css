@@ -4,7 +4,7 @@
 }
 
 .container {
-  width: min(1120px, 100% - 48px);
+  width: min(1120px, calc(100% - 2 * var(--page-gutter)));
   margin: 0 auto;
   padding: 52px 56px 40px;
   border: 1px solid color-mix(in srgb, var(--color-border) 72%, transparent);
@@ -216,17 +216,24 @@
   display: flex;
   flex-direction: column;
   gap: 2px;
+  min-width: 0;
 }
 
 .clientName {
   color: var(--color-text);
   font-size: 0.87rem;
   font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .clientTime {
   color: var(--color-text-muted);
   font-size: 0.76rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .clientStatus {
@@ -289,53 +296,95 @@
 
 @media (max-width: 768px) {
   .heroSection {
-    padding: 44px 0 24px;
+    padding: 20px 0 24px;
   }
 
   .container {
-    width: min(1120px, 100% - 28px);
-    padding: 34px 22px 26px;
-    border-radius: 18px;
-  }
-
-  .heroTitle {
-    margin-top: 14px;
-  }
-
-  .heroSubtitle {
-    margin-top: 14px;
-    font-size: 1rem;
+    padding: 28px 18px 22px;
+    border-radius: var(--radius-lg);
   }
 
   .heroLayout {
     grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .heroLeft {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .heroTitle {
+    margin-top: 14px;
+    font-size: clamp(1.85rem, 8vw, 2.5rem);
+  }
+
+  .heroSubtitle {
+    margin-top: 12px;
+    font-size: 1rem;
+    max-width: none;
   }
 
   .heroCtaWrapper {
-    margin-top: 26px;
+    margin-top: 24px;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
     gap: 10px;
   }
 
   .heroCta {
-    text-decoration: none;
     width: 100%;
-    min-height: 44px;
+    min-height: 48px;
+    white-space: normal;
+    text-align: center;
+    padding: 14px 18px;
   }
 
   .heroCtaNote {
-    font-size: 0.86rem;
+    font-size: 0.84rem;
+    text-align: center;
+    line-height: 1.45;
   }
 
   .heroFeedback {
-    margin-top: 22px;
-    padding: 9px 12px;
+    margin-top: 20px;
+    width: 100%;
+    justify-content: center;
+    padding: 10px 14px;
   }
 
   .mockCard {
-    margin-top: 6px;
     padding: 14px;
   }
 
+  .clientRow {
+    padding: 10px;
+    gap: 8px;
+  }
+
+  .clientStatus {
+    font-size: 0.68rem;
+    padding: 4px 6px;
+  }
+
+  .mockStats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .statCard {
+    padding: 8px 6px;
+  }
+
+  .statValue {
+    font-size: 0.82rem;
+  }
+}
+
+@media (max-width: 380px) {
   .mockStats {
     grid-template-columns: 1fr;
   }
